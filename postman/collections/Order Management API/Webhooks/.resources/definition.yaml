@@ -1,0 +1,7 @@
+$kind: collection
+name: Webhooks
+description: |-
+  Payment webhook endpoint. No Bearer token needed.
+  Requires a valid HMAC-SHA256 X-Signature header computed from the request body and the webhook secret.
+auth:
+  type: noauth

@@ -1,0 +1,14 @@
+name: Order Management
+values:
+  - key: base_url
+    value: 'http://localhost/order-management/public/api'
+  - key: token
+    value: ''
+  - key: product_id
+    value: ''
+  - key: order_id
+    value: ''
+  - key: webhook_signature
+    value: ''
+  - key: payment_webhook_secret
+    value: ''

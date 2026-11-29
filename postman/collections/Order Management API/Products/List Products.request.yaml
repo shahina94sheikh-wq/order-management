@@ -1,0 +1,26 @@
+$kind: http-request
+name: List Products
+method: GET
+url: '{{base_url}}/products'
+order: 1000
+headers:
+  - key: Accept
+    value: application/json
+queryParams:
+  - key: search
+    value: ''
+    description: Optional search term
+    disabled: true
+  - key: per_page
+    value: '15'
+    description: 'Items per page (1-100, default 15)'
+    disabled: true
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test("Status is 200", () => pm.response.to.have.status(200));
+      pm.test("Returns data array", () => {
+          const json = pm.response.json();
+          pm.expect(json).to.have.property("data");
+      });

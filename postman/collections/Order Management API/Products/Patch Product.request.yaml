@@ -1,0 +1,28 @@
+$kind: http-request
+name: Patch Product
+method: PATCH
+url: '{{base_url}}/products/{{product_id}}'
+order: 4000
+headers:
+  - key: Content-Type
+    value: application/json
+  - key: Accept
+    value: application/json
+pathVariables:
+  - key: product_id
+    value: '{{product_id}}'
+body:
+  type: json
+  content: |-
+    {
+      "stock_quantity": 75
+    }
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test("Status is 200", () => pm.response.to.have.status(200));
+      pm.test("Returns updated product", () => {
+          const json = pm.response.json();
+          pm.expect(json).to.have.property("data");
+      });

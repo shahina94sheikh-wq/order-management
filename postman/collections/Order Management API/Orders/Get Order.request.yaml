@@ -1,0 +1,20 @@
+$kind: http-request
+name: Get Order
+method: GET
+url: '{{base_url}}/orders/{{order_id}}'
+order: 2000
+headers:
+  - key: Accept
+    value: application/json
+pathVariables:
+  - key: order_id
+    value: '{{order_id}}'
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test("Status is 200", () => pm.response.to.have.status(200));
+      pm.test("Returns order data", () => {
+          const json = pm.response.json();
+          pm.expect(json).to.have.property("data");
+      });

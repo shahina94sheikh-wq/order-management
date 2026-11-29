@@ -1,0 +1,3 @@
+$kind: collection
+name: Reports
+description: Admin-only sales reporting endpoints.

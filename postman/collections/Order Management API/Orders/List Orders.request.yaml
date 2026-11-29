@@ -1,0 +1,17 @@
+$kind: http-request
+name: List Orders
+method: GET
+url: '{{base_url}}/orders'
+order: 1000
+headers:
+  - key: Accept
+    value: application/json
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test("Status is 200", () => pm.response.to.have.status(200));
+      pm.test("Returns data array", () => {
+          const json = pm.response.json();
+          pm.expect(json).to.have.property("data");
+      });

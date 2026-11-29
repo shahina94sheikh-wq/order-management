@@ -1,0 +1,24 @@
+$kind: http-request
+name: Top Products
+method: GET
+url: '{{base_url}}/reports/top-products?start_date=2026-01-01&end_date=2026-12-31'
+order: 1000
+headers:
+  - key: Accept
+    value: application/json
+queryParams:
+  - key: start_date
+    value: '2026-01-01'
+    description: 'Start date (YYYY-MM-DD)'
+  - key: end_date
+    value: '2026-12-31'
+    description: 'End date (YYYY-MM-DD)'
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test("Status is 200", () => pm.response.to.have.status(200));
+      pm.test("Returns data", () => {
+          const json = pm.response.json();
+          pm.expect(json).to.have.property("data");
+      });

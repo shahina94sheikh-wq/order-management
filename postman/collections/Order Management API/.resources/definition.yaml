@@ -1,0 +1,14 @@
+$kind: collection
+name: Order Management API
+description: |-
+  Collection for testing all APIs in the Order Management Laravel application.
+
+  Auth: Most endpoints require a Bearer token (Laravel Sanctum).
+  The Login request automatically saves the token to the `token` variable.
+
+  Base URL: Configured via the `base_url` variable in the environment.
+auth:
+  type: bearer
+  credentials:
+    - key: token
+      value: '{{token}}'

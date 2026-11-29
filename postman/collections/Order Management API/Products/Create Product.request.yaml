@@ -1,0 +1,32 @@
+$kind: http-request
+name: Create Product
+method: POST
+url: '{{base_url}}/products'
+order: 2000
+headers:
+  - key: Content-Type
+    value: application/json
+  - key: Accept
+    value: application/json
+body:
+  type: json
+  content: |-
+    {
+      "name": "Sample Product",
+      "sku": "SKU-001",
+      "price": 29.99,
+      "stock_quantity": 100,
+      "status": "active"
+    }
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test("Status is 201", () => pm.response.to.have.status(201));
+      pm.test("Returns product data", () => {
+          const json = pm.response.json();
+          pm.expect(json).to.have.property("data");
+          if (json.data && json.data.id) {
+              pm.environment.set("product_id", json.data.id);
+          }
+      });

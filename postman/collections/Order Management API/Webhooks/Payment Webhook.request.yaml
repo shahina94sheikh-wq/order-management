@@ -1,0 +1,29 @@
+$kind: http-request
+name: Payment Webhook
+method: POST
+url: '{{base_url}}/webhooks/payment'
+order: 1000
+headers:
+  - key: Content-Type
+    value: application/json
+  - key: Accept
+    value: application/json
+  - key: X-Signature
+    value: '{{webhook_signature}}'
+    description: 'HMAC-SHA256 of the request body using the webhook secret'
+body:
+  type: json
+  content: |-
+    {
+      "order_id": 1,
+      "transaction_id": "TXN-ABC123"
+    }
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test("Status is 200", () => pm.response.to.have.status(200));
+      pm.test("Returns order data", () => {
+          const json = pm.response.json();
+          pm.expect(json).to.have.property("data");
+      });

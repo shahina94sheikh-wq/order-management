@@ -1,0 +1,32 @@
+$kind: http-request
+name: Update Product
+method: PUT
+url: '{{base_url}}/products/{{product_id}}'
+order: 3000
+headers:
+  - key: Content-Type
+    value: application/json
+  - key: Accept
+    value: application/json
+pathVariables:
+  - key: product_id
+    value: '{{product_id}}'
+body:
+  type: json
+  content: |-
+    {
+      "name": "Updated Product Name",
+      "sku": "SKU-001",
+      "price": 39.99,
+      "stock_quantity": 50,
+      "status": "active"
+    }
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test("Status is 200", () => pm.response.to.have.status(200));
+      pm.test("Returns updated product", () => {
+          const json = pm.response.json();
+          pm.expect(json).to.have.property("data");
+      });

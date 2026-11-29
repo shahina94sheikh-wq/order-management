@@ -1,0 +1,26 @@
+$kind: http-request
+method: POST
+url: '{{base_url}}/login'
+order: 2000
+headers:
+  - key: Content-Type
+    value: application/json
+  - key: Accept
+    value: application/json
+body:
+  type: json
+  content: |-
+    {
+      "email": "testuser@example.com",
+      "password": "Password123!"
+    }
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test("Status is 200", () => pm.response.to.have.status(200));
+      pm.test("Returns token", () => {
+          const json = pm.response.json();
+          pm.expect(json).to.have.property("token");
+          pm.environment.set("token", json.token);
+      });

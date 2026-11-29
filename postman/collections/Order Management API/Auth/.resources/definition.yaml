@@ -1,0 +1,5 @@
+$kind: collection
+name: Auth
+description: Registration, login and logout endpoints.
+auth:
+  type: noauth
