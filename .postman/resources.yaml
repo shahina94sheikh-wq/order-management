@@ -4,4 +4,4 @@ workspace:
 
 localResources:
   environments:
-    - ../Order Management.postman_environment.json
+    - ../postman/environments/Order Management.environment.yaml
