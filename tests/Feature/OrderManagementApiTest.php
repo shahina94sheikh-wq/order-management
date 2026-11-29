@@ -15,7 +15,7 @@ use Tests\TestCase;
 class OrderManagementApiTest extends TestCase
 {
     use RefreshDatabase;
-
+    // adding test for Registration and Login to Ensure that a customer is always created and login returns a token
     public function test_registration_always_creates_a_customer_and_login_returns_a_token(): void
     {
         $response = $this->postJson('/api/register', [
